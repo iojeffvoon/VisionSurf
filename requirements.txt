@@ -1,0 +1,14 @@
+# ─── Visión Artificial ───────────────────────────────
+opencv-python==4.9.0.80
+mediapipe==0.10.14
+
+# ─── Control de teclado ──────────────────────────────
+pyautogui==0.9.54
+pynput==1.7.6          # Alternativa más robusta a pyautogui
+
+# ─── Interfaz gráfica ────────────────────────────────
+customtkinter==5.2.2
+Pillow==10.3.0         # Necesario para mostrar frames en CustomTkinter
+
+# ─── Utilidades ──────────────────────────────────────
+numpy==1.26.4
