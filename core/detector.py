@@ -5,7 +5,15 @@ Capa de Inferencia.
 Se selecciona automáticamente en hardware_profile.py
 """
 import mediapipe as mp
+from dataclasses import dataclass
 from config.settings import MODEL_COMPLEXITY, MIN_DETECTION_CONF, MIN_TRACKING_CONF
+from utils.camera import RawFrame
+
+@dataclass
+class PoseLandmarks:
+    landmarks: list | None  # Lista de 33 puntos MediaPipe, o None si no detecta
+    confidence: float       # pose_landmarks visibility promedio
+    raw_frame: RawFrame     # Frame que generó estos landmarks
 
 class PoseDetector:
     def __init__(self):
