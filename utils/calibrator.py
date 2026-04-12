@@ -21,14 +21,16 @@ class Calibrator:
 
     def feed(self, landmarks):
         """Llama en cada frame durante la calibración."""
-        if not self.is_running or landmarks is None:
+        if not self.is_running:
             return
 
         elapsed = time.time() - self._start_time
-        if elapsed < CALIBRATION_SECONDS:
-            self._samples.append(landmarks)
-        else:
+        if elapsed >= CALIBRATION_SECONDS:
             self._finalize()
+            return
+            
+        if landmarks is not None:
+            self._samples.append(landmarks)
 
     def _finalize(self):
         if self._samples:

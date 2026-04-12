@@ -4,8 +4,16 @@ Recibe PoseLandmarks, devuelve GestureState.
 NUNCA toca el teclado. NUNCA accede a la cámara.
 """
 import time
+from dataclasses import dataclass
 from config.settings import *
 from utils.helpers import shoulder_center_y, hip_center_x
+from core.detector import PoseLandmarks
+
+@dataclass
+class GestureState:
+    action: str            # "NONE" | "JUMP" | "DUCK" | "LEFT" | "RIGHT"
+    confidence: float      # 0.0 - 1.0
+    debug_info: dict       # Datos crudos para mostrar en el dashboard
 
 class GestureEngine:
     def __init__(self):
