@@ -5,6 +5,7 @@ NUNCA hace cálculos de gestos. NUNCA accede a la cámara.
 """
 import pyautogui
 from config.settings import KEY_JUMP, KEY_DUCK, KEY_LEFT, KEY_RIGHT
+from core.gesture_engine import GestureState
 
 pyautogui.FAILSAFE = True   # Mover mouse a esquina = stop de emergencia
 
