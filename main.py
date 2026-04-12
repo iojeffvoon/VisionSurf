@@ -6,6 +6,8 @@ import threading
 import time
 import cv2
 import mediapipe as mp
+import mediapipe.solutions.pose as mp_pose
+import mediapipe.solutions.drawing_utils as mp_drawing
 
 from config.hardware_profile import detect_and_configure
 MODE = detect_and_configure()
