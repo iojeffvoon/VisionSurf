@@ -8,11 +8,11 @@ import cv2
 import mediapipe as mp
 
 from config.hardware_profile import detect_and_configure
-detect_and_configure()
+MODE = detect_and_configure()
 
 from utils.camera import Camera
 from utils.calibrator import Calibrator
-from core.detector import PoseDetector
+from core.detector import create_pose_detector
 from core.gesture_engine import GestureEngine
 from core.controller import GameController
 from ui.dashboard import Dashboard
@@ -21,7 +21,7 @@ class VisionSurfApp:
     def __init__(self):
         # 1. Inicializar Motores
         self.camera = Camera()
-        self.detector = PoseDetector()
+        self.detector = create_pose_detector(MODE)
         self.engine = GestureEngine()
         self.controller = GameController()
         self.calibrator = Calibrator(self.engine)
