@@ -3,8 +3,17 @@ Wrapper de OpenCV con optimizaciones anti-lag.
 Responsabilidad única: proveer frames limpios y recientes.
 """
 import cv2, time
+import numpy as np
+from dataclasses import dataclass
 from config.settings import *
 from utils.helpers import resize_frame
+
+@dataclass
+class RawFrame:
+    image: np.ndarray      # BGR, resolución original de la cámara
+    image_rgb: np.ndarray  # RGB, resolución reducida para IA (640x480)
+    timestamp: float       # time.time() al capturar
+    frame_id: int          # contador incremental
 
 class Camera:
     def __init__(self):
