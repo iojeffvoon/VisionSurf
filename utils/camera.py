@@ -28,6 +28,10 @@ class Camera:
         ret, frame = self._cap.read()
         if not ret:
             return None
+            
+        if FLIP_CAMERA:
+            frame = cv2.flip(frame, 1)
+            
         self._frame_id += 1
         return RawFrame(
             image     = frame,

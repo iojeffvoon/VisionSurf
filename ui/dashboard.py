@@ -10,8 +10,56 @@ from typing import Optional
 ctk.set_appearance_mode("Dark")
 ctk.set_default_color_theme("blue")
 
+class HelpWindow(ctk.CTkToplevel):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.title("Guía de Controles — VisionSurf")
+        self.geometry("450x580")
+        self.resizable(False, False)
+        self.after(200, lambda: self.focus_force()) # Asegurar que aparezca al frente
+        
+        self.grid_columnconfigure(0, weight=1)
+        
+        # Header
+        ctk.CTkLabel(self, text="¿CÓMO JUGAR?", font=("Outfit Bold", 24), text_color="#3b8ed0").pack(pady=(30, 10))
+        
+        # Section: Movimientos
+        self._create_section("🏃 MOVIMIENTOS FÍSICOS", [
+            ("Saltar", "Salta físicamente o levanta los brazos rápido."),
+            ("Agacharse", "Haz una sentadilla rápida (squat)."),
+            ("Lados", "Inclina tu torso hacia la izquierda o derecha.")
+        ])
+        
+        # Section: Teclas (Basado en settings.py default)
+        self._create_section("⌨️ TECLAS SIMULADAS", [
+            ("Salto", "Flecha Arriba (↑)"),
+            ("Agacharse", "Flecha Abajo (↓)"),
+            ("Giro", "Flechas Izquierda/Derecha (←→)")
+        ])
+        
+        # Section: Emergencia
+        self._create_section("🚨 SEGURIDAD (FAILSAFE)", [
+            ("Abortar", "Mueve el mouse a la ESQUINA SUPERIOR IZQUIERDA\nde tu pantalla para detener el programa.")
+        ], color="#e67c73")
+        
+        # Botón Cerrar
+        ctk.CTkButton(self, text="Entendido", command=self.destroy, fg_color="#333", height=40).pack(pady=30)
+
+    def _create_section(self, title, items, color="#3b8ed0"):
+        frame = ctk.CTkFrame(self, fg_color="transparent")
+        frame.pack(fill="x", padx=40, pady=10)
+        
+        ctk.CTkLabel(frame, text=title, font=("Outfit Bold", 14), text_color=color).pack(anchor="w")
+        
+        for item, desc in items:
+            row = ctk.CTkFrame(frame, fg_color="transparent")
+            row.pack(fill="x", pady=2)
+            ctk.CTkLabel(row, text=f"• {item}:", font=("Outfit Bold", 12), text_color="#888").pack(side="left")
+            ctk.CTkLabel(row, text=f" {desc}", font=("Outfit", 12)).pack(side="left")
+
 class Dashboard:
     def __init__(self, calibrator):
+        self._help_window = None
         self._calib = calibrator
         self._root = ctk.CTk()
         self._root.title("VisionSurf — Motion Control Dashboard")
@@ -95,8 +143,10 @@ class Dashboard:
         self._calib.start()
 
     def _on_help(self):
-        # Aquí se podría abrir un popup
-        pass
+        if self._help_window is None or not self._help_window.winfo_exists():
+            self._help_window = HelpWindow(self._root)
+        else:
+            self._help_window.focus_force()
 
     def _update_loop(self):
         if not self._running:

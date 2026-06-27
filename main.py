@@ -6,14 +6,18 @@ import threading
 import time
 import cv2
 import mediapipe as mp
-import mediapipe.solutions.pose as mp_pose
-import mediapipe.solutions.drawing_utils as mp_drawing
+
+# Acceso seguro a soluciones (evita ModuleNotFoundError en algunas versiones)
+mp_pose = mp.solutions.pose
+mp_drawing = mp.solutions.drawing_utils
 
 from config.hardware_profile import detect_and_configure
 MODE = detect_and_configure()
 
 from utils.camera import Camera
 from utils.calibrator import Calibrator
+from utils.helpers import shoulder_center_y, hip_center_x
+from utils.draw_hud import draw_hud
 from core.detector import create_pose_detector
 from core.gesture_engine import GestureEngine
 from core.controller import GameController
@@ -64,8 +68,23 @@ class VisionSurfApp:
             
             # E. Preparar Visualización (Drawing)
             display_frame = raw.image.copy()
-            if pose.landmarks:
-                self._draw_overlay(display_frame, pose, gesture)
+            
+            # HUD Visual
+            hip_x_val = hip_center_x(pose.landmarks) if pose.landmarks else 0.5
+            shoulder_y_val = shoulder_center_y(pose.landmarks) if pose.landmarks else 0.5
+            
+            display_frame = draw_hud(
+                frame          = display_frame,
+                current_zone   = gesture.debug_info.get("zone", "CENTER"),
+                current_action = gesture.action,
+                baseline_y     = self.engine._baseline_y,
+                hip_x          = hip_x_val,
+                shoulder_y     = shoulder_y_val,
+            )
+
+            # Capa opcional: Landmarks (Solo si necesitas debug extra)
+            # if pose.landmarks:
+            #     self._draw_overlay(display_frame, pose, gesture)
             
             # F. Calcular FPS y enviar a UI
             curr_time = time.time()
